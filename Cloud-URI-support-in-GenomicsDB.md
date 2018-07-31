@@ -12,19 +12,21 @@ Examples:
 * consolidate_tiledb_array gs://my-bucket/ws/gdb_partition_1
 * Set workspace paths in the JSON files to point to either local filesystems(e.g. /my_home/my_workspace) or to cloud URIs(e.g hdfs://my-master:9000/my_workspace).
 
-The support for the Cloud URIs in GenomicsDB is through Hadoop's support for distributed file systems(HDFS). HDFS runs on JVM and GenomicsDB relies on libhdfs to access HDFS Java API. Follow instructions to install and configure HDFS from either
+TileDB/GenomicsDB relies on [libhdfs](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/LibHdfs.html) to access HDFS. libhdfs invokes the Java VM and uses HDFS' Java API to transfer data.
 
 * [Single Node HDFS](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/SingleCluster.html) or
 * [Cluster Setup](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/ClusterSetup.html)
 
 Check that libjvm is configured into the library paths```(${LD_LIBRARY_PATH})```. Also, configure the JAVA classpath using ```hadooop classpath --glob```. 
-  
-EMRFS and GCS come configured to work with HDFS directly.
 
-* EMRFS is an implementation of HDFS and GenomicsDB works out of the box as long as the buckets are accessible from HDFS. 
-* For GCS, install the [GCS Cloud Connector](https://cloud.google.com/dataproc/docs/concepts/connectors/install-storage-connector) to work with gs:// URIs. 
-    Basically, set up a service account and download the service key saved in the JSON format. Either ```set env GOOGLE_APPLICATION_CREDENTIALS``` to the downloaded JSON file or configure hadoop appropriately. See configured hadoop properties in core-site.xml if you follow that route.
+Cloud object storage systems such as S3 and GCS are supported in TileDB/GenomicsDB using the HDFS API as well.
 
+* [EMRFS](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-fs.html) is an implementation of HDFS and GenomicsDB works out of the box as long as the buckets are accessible from HDFS. 
+* For GCS
+  * If you are using the a Cloud Dataproc cluster on Google cloud, all the [prerequisites are installed already](https://cloud.google.com/dataproc/docs/concepts/connectors/cloud-storage).
+  * If you are setting up HDFS manually (whether in vanilla GCE VMs or external systems), install the [GCS Cloud Connector](https://cloud.google.com/dataproc/docs/concepts/connectors/install-storage-connector) to work with gs:// URIs. Full instructions are provided [here](https://cloud.google.com/dataproc/docs/concepts/connectors/install-storage-connector) and [here](https://github.com/GoogleCloudPlatform/bigdata-interop/blob/master/gcs/README.md). The full set of configuration entries is listed [here](https://github.com/GoogleCloudPlatform/bigdata-interop/blob/master/gcs/conf/gcs-core-default.xml).
+
+The following shows some of the common settings that are modified:
 ```xml
 		<property>
 			<name>google.cloud.auth.service.account.enable</name>
@@ -32,15 +34,14 @@ EMRFS and GCS come configured to work with HDFS directly.
 		</property>
 		<property>
 			<name>google.cloud.auth.service.account.json.keyfile</name>
-			<value>/home/myself/GCS.json</value>
+			<value>MY_KEY.json</value>
 		</property>
 		<property>
 			<name>fs.gs.project.id</name>
-			<value>braided-visitor-fdfdf</value>
+			<value>MYPROJECT</value>
 		</property>
 		<property>
 			<name>fs.gs.working.dir</name>
 			<value>/</value>
 		</property>
 ```
-
