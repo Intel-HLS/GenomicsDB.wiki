@@ -18,7 +18,7 @@
     * [[Query result formats|Querying-GenomicsDB#query-result-format]]
     * [[Combined gVCF|Querying-GenomicsDB#producing-combined-gvcf]]
     * [[Combined gVCF Java interface|Querying-GenomicsDB#javajni-interface]]
-    * [[Combined gVCF Spark interface|Querying-GenomicsDB#using-sparktm-for-multi-node-querying]]
+    * [[Combined gVCF Spark interface|Querying-GenomicsDB#using-apachetm-spark-for-multi-node-querying]]
     * [[Combined gVCF options|Combined-VCF-options]]
 * **[[HDFS or S3 or GCS support in GenomicsDB|Cloud-URI-support-in-GenomicsDB]]**
 * **[[MPI with GenomicsDB|MPI-with-GenomicsDB]]**
