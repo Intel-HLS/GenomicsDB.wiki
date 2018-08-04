@@ -1,4 +1,4 @@
-##### It seems TileDB/GenomicsDB can only query for columns/positions and rows/samples, but what if someone would want to look for all variants in a certain contig/Chr satisfying a specific expression? For example, minimal Allele frequency of X, BaseQRankSum > 5 etc?
+##### It seems TileDB/GenomicsDB can only query for columns/contig positions and rows/samples, but what if someone would want to look for all variants in a certain contig satisfying a specific expression? For example, minimal allele frequency of X, BaseQRankSum > 5 etc?
 There is no 'primitive' in TileDB/GenomicsDB that allows you to run that kind of query. The current way is to query for all variants within the region of interest and then select the ones that meet your criteria. You can write a simple tool that pipes the output of gt_mpi_gather and filters out variants that don't meet your condition.
 
 Alternately, I suggest users use [bcftools](https://samtools.github.io/bcftools/) for a lot of these filters i.e. use GenomicsDB for the variant data, extract variants from GenomicsDB from the region of interest and filter using bcftools.
