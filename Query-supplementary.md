@@ -18,3 +18,7 @@ Or to select variants with BaseQRankSum > 5
 With this you get the scalability and performance of TileDB/GenomicsDB and all the nice filters provided by bcftools. However, it's not without drawbacks:
 * The VCF format is not the best format for performance
 * You still read a lot of data from disk and probably discard a large percentage of the data read. To fix this problem, we need persistent secondary indexes.
+
+The other alternative is to use the GenomicsDB Spark API. The [[wiki|Querying-GenomicsDB#using-apachetm-spark-for-multi-node-querying]] could use more work. There are a couple of examples in [Java](https://github.com/Intel-HLS/GenomicsDB/blob/master/src/main/java/com/intel/genomicsdb/spark/GenomicsDBJavaSparkFactory.java) and [Scala](https://github.com/Intel-HLS/GenomicsDB/blob/master/src/main/scala/com/intel/genomicsdb/GenomicsDBScalaSparkFactory.scala).
+
+We were hoping to support integration with [Hail](https://hail.is/index.html) to get the scalability of Spark and the rich genomic functionality of Hail analysis.
