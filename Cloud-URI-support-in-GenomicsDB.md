@@ -45,3 +45,4 @@ The following shows some of the common settings that are modified:
 			<value>/</value>
 		</property>
 ```
+    For the credentials, you can also set the environment variable GOOGLE_APPLICATION_CREDENTIALS to point to your JSON file containing the key (instead of modifying the XML file).
