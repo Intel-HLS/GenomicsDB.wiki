@@ -26,8 +26,8 @@ Cloud object storage systems such as S3 and GCS are supported in TileDB/Genomics
   * If you are using the a Cloud Dataproc cluster on Google cloud, all the [prerequisites are installed already](https://cloud.google.com/dataproc/docs/concepts/connectors/cloud-storage).
   * If you are setting up HDFS manually (whether in vanilla GCE VMs or external systems), install the [GCS Cloud Connector](https://cloud.google.com/dataproc/docs/concepts/connectors/install-storage-connector) to work with gs:// URIs. Full instructions are provided [here](https://cloud.google.com/dataproc/docs/concepts/connectors/install-storage-connector) and [here](https://github.com/GoogleCloudPlatform/bigdata-interop/blob/master/gcs/README.md). The full set of configuration entries is listed [here](https://github.com/GoogleCloudPlatform/bigdata-interop/blob/master/gcs/conf/gcs-core-default.xml).
 
-The following shows some of the common settings that are modified:
-```xml
+  The following shows some of the common settings that are modified:
+  ```xml
 		<property>
 			<name>google.cloud.auth.service.account.enable</name>
 			<value>true</value>
@@ -44,5 +44,6 @@ The following shows some of the common settings that are modified:
 			<name>fs.gs.working.dir</name>
 			<value>/</value>
 		</property>
-```
-    For the credentials, you can also set the environment variable GOOGLE_APPLICATION_CREDENTIALS to point to your JSON file containing the key (instead of modifying the XML file).
+  ```
+
+  For Google cloud credentials, you can also set the environment variable GOOGLE_APPLICATION_CREDENTIALS to point to your JSON file containing the key (instead of modifying the XML file).
